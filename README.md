@@ -71,9 +71,24 @@ A trigger `trigger_constroi_voo` (`AFTER INSERT ON gnss`) executa a função `at
 
 ---
 
-## 4. Ordem de Execução e Comandos
+## 4. Pré-requisitos, Ordem de Execução e Comandos
 
 > **Importante:** A `trigger.sql` deve ser executada **antes** do `insert.sql` para que a inserção dos pontos GNSS popule automaticamente as tabelas `voo` e `evento`. O `function.sql` deve ser executado **antes** do `view.sql`, pois as views utilizam as funções de cálculo.
+
+### Passo 0 — Instalação do Ambiente (WSL, Ubuntu, Docker e QGIS)
+
+1. **Instalar o WSL e o Ubuntu** (no PowerShell como Administrador):
+   ```powershell
+   # Instalar o WSL
+   wsl --install
+
+   # Instalar a distribuição Ubuntu no WSL
+   wsl --install -d Ubuntu
+   ```
+2. **Baixar e instalar o Docker Desktop**:
+   - Download oficial: https://www.docker.com/products/docker-desktop/
+3. **Baixar e instalar o QGIS (Versão 4.2 "Belém" — Belém do Pará)**:
+   - Download oficial: https://qgis.org/download/
 
 ### Passo 1 — Subir o banco PostgreSQL + PostGIS via Docker
 ```bash
