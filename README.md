@@ -75,7 +75,7 @@ A trigger `trigger_constroi_voo` (`AFTER INSERT ON gnss`) executa a função `at
 
 > **Importante:** A `trigger.sql` deve ser executada **antes** do `insert.sql` para que a inserção dos pontos GNSS popule automaticamente as tabelas `voo` e `evento`. O `function.sql` deve ser executado **antes** do `view.sql`, pois as views utilizam as funções de cálculo.
 
-### Passo 0 — Instalação do Ambiente (WSL, Ubuntu, Docker e QGIS)
+### Passo 0 — Instalação do Ambiente (WSL, Ubuntu, Git, Docker e QGIS)
 
 1. **Instalar o WSL e o Ubuntu** (no PowerShell como Administrador):
    ```powershell
@@ -85,9 +85,16 @@ A trigger `trigger_constroi_voo` (`AFTER INSERT ON gnss`) executa a função `at
    # Instalar a distribuição Ubuntu no WSL
    wsl --install -d Ubuntu
    ```
-2. **Baixar e instalar o Docker Desktop**:
+2. **Instalar o Git no Windows e clonar o repositório**:
+   - Download oficial: https://git-scm.com/downloads/win *(ou via PowerShell: `winget install --id Git.Git -e --source winget`)*
+   ```powershell
+   # Clonar o repositório e entrar na pasta do projeto
+   git clone https://github.com/Vineshelby/trabalho_final_db.git
+   cd trabalho_final_db
+   ```
+3. **Baixar e instalar o Docker Desktop**:
    - Download oficial: https://www.docker.com/products/docker-desktop/
-3. **Baixar e instalar o QGIS (Versão 4.2 "Belém" — Belém do Pará)**:
+4. **Baixar e instalar o QGIS (Versão 4.2 "Belém" — Belém do Pará)**:
    - Download oficial: https://qgis.org/download/
 
 ### Passo 1 — Subir o banco PostgreSQL + PostGIS via Docker
@@ -189,6 +196,11 @@ FROM dispositivo d
 LEFT JOIN aeronave a ON a.id = d.aeronave_id
 WHERE d.usuario_id = 1
 ORDER BY d.ano_fabricacao ASC;
+
+-- Consultar leituras do sensor de acelerômetro acima de 2G direto no JSON
+SELECT id, aeronave_id, momento_coleta, (pacote->>'modulo_acel')::NUMERIC AS modulo_acel_g
+FROM telemetria_sensor
+WHERE (pacote->>'modulo_acel')::NUMERIC > 2;
 ```
 
 ### Chamar as Procedures
