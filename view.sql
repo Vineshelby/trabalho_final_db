@@ -5,7 +5,7 @@ SELECT
     a.modelo,
     COUNT (v.id) AS total_voos,
     AVG(calcular_tempo_voo(v.inicio_voo, v.final_voo)) AS tempo_medio_hh_mm_ss,
-    SUM(calcular_tempo_voo(v.inicio_voo, v.final_voo)) AS tempo_toal_hh_mm_ss,
+    SUM(calcular_tempo_voo(v.inicio_voo, v.final_voo)) AS tempo_total_hh_mm_ss,
     AVG(calcular_distancia_percorrida(v.trajeto_percorrido))::NUMERIC(10, 3) AS distancia_media_km,
     SUM(calcular_distancia_percorrida(v.trajeto_percorrido))::NUMERIC(10, 3) AS distancia_total_km
 FROM aeronave a 
