@@ -1,6 +1,7 @@
 -- ============================================================================
 -- 0. EXTENSÃO POSTGIS E DADOS BASE (CASO AINDA NÃO TENHA POPULADO AS FKs)
 -- ============================================================================
+SET client_encoding = 'UTF8';
 CREATE EXTENSION IF NOT EXISTS postgis;
 
 INSERT INTO usuario (id, nome, email, telefone) VALUES

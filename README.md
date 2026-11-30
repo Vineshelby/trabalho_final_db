@@ -111,10 +111,13 @@ Para acessar o banco pelo terminal (`psql`):
 psql -h localhost -p 5433 -U postgres -d postgres
 ```
 
-### Passo 2 — Habilitar a extensão PostGIS e executar os scripts SQL na ordem correta
+### Passo 2 — Criar o banco `exemploPratico`, habilitar o PostGIS e executar os scripts SQL
 
 Dentro do console interativo do `psql`:
 ```sql
+CREATE DATABASE exemplopratico;
+\c exemplopratico
+\encoding UTF8
 CREATE EXTENSION IF NOT EXISTS postgis;
 \i tabela.sql
 \i trigger.sql

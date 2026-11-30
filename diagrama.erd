@@ -296,7 +296,7 @@
         "tableId": "03h4m5tj3pwk4wv9apcn2uy2j",
         "name": "ponto",
         "dataType": "geometry(Point, 4326)",
-        "options": 0
+        "options": 8
       },
       "03h64nfn9skzcmwbqtjdz4xcs": {
         "id": "03h64nfn9skzcmwbqtjdz4xcs",
