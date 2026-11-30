@@ -97,8 +97,12 @@ A trigger `trigger_constroi_voo` (`AFTER INSERT ON gnss`) executa a função `at
 4. **Baixar e instalar o QGIS (Versão 4.2 "Belém" — Belém do Pará)**:
    - Download oficial: https://qgis.org/download/
 
-### Passo 1 — Subir o banco PostgreSQL + PostGIS via Docker
+### Passo 1 — Baixar a imagem e subir o banco PostgreSQL + PostGIS via Docker
 ```bash
+# Baixar a imagem oficial do PostGIS
+docker pull postgis/postgis
+
+# Criar e iniciar o container na porta 5433
 docker run -d --name postgis -e POSTGRES_PASSWORD=senha -p 5433:5432 postgis/postgis
 ```
 
